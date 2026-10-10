@@ -21,6 +21,26 @@ CLASS_MAPPING: dict[int, ObjectClass] = {
     4: "Person_With_Bag",
 }
 
+# Ensure ByteTrack enforces class-aware tracking (no cross-class track jumping)
+try:
+    from ultralytics.trackers.byte_tracker import BYTETracker
+
+    _orig_byte_get_dists = BYTETracker.get_dists
+
+    def _class_aware_get_dists(self, tracks, detections):
+        dists = _orig_byte_get_dists(self, tracks, detections)
+        for i, t in enumerate(tracks):
+            for j, d in enumerate(detections):
+                # Disallow cross-class associations in ByteTrack
+                if getattr(t, "cls", None) != getattr(d, "cls", None):
+                    dists[i, j] = 1e5
+        return dists
+
+    BYTETracker.get_dists = _class_aware_get_dists
+    logger.info("BYTETracker patched with class-aware association.")
+except Exception as e:
+    logger.warning(f"Could not patch BYTETracker for class-aware tracking: {e}")
+
 
 class YOLODetectionService(YOLODetectionInterface):
     """

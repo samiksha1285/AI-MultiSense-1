@@ -47,7 +47,7 @@ def verify_clean_video(video_path: str, expected_w: int, expected_h: int, label:
         # Coral / Red / Amber
         r_mask1 = cv2.inRange(hsv, (0, 70, 70), (15, 255, 255))
         r_mask2 = cv2.inRange(hsv, (165, 70, 70), (180, 255, 255))
-        mask = c_mask | r_mask1 | r_mask2
+        mask = cv2.bitwise_or(cv2.bitwise_or(c_mask, r_mask1), r_mask2)
         if np.count_nonzero(mask) > 30:
             overlay_count += 1
 

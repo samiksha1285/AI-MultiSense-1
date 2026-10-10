@@ -95,7 +95,7 @@ export const LiveSurveillance: React.FC<LiveSurveillanceProps> = ({
   const [showBoundingBoxes, setShowBoundingBoxes] = useState<boolean>(true);
   const [showTrackingIds, setShowTrackingIds] = useState<boolean>(true);
   const [thermalPalette, setThermalPalette] = useState<'ironbow' | 'white_hot' | 'black_hot' | 'rainbow'>('ironbow');
-  const [confidenceThreshold, setConfidenceThreshold] = useState<number>(0.5);
+  const [confidenceThreshold, setConfidenceThreshold] = useState<number>(0.40);
   
   const [selectedTrackId, setSelectedTrackId] = useState<number | null>(() => parseCanonicalTrackId(propSelectedTrackId));
 

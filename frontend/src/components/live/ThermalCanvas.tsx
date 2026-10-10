@@ -495,7 +495,7 @@ export const ThermalCanvas: React.FC<ThermalCanvasProps> = ({
         const cx = bx + bw / 2;
         const cy = by + bh / 2;
 
-        const detClass = (det.class || '').toLowerCase();
+        const detClass = (det.class || (det as any).class_name || '').toLowerCase();
 
         // Threat coloring takes precedence when an active threat is flagged
         let rGba = '85, 217, 245'; // default cyan
@@ -607,7 +607,7 @@ export const ThermalCanvas: React.FC<ThermalCanvasProps> = ({
         const confPercent = (animState.displayConf * 100).toFixed(1);
         const threatBadge = det.threat ? '⚠ THREAT: ' : '';
         const selectedIndicator = isSelected ? '⦿ ' : '';
-        const labelText = `${selectedIndicator}${threatBadge}TRACK #${det.track_id}  ${(det.class || 'OBJECT').toUpperCase()}  ${confPercent}%`;
+        const labelText = `${selectedIndicator}${threatBadge}TRACK #${det.track_id}  ${(det.class || (det as any).class_name || 'OBJECT').toUpperCase()}  ${confPercent}%`;
         ctx.font = '600 10px "JetBrains Mono", monospace';
         const textMetrics = ctx.measureText(labelText);
         const textW = textMetrics.width + 14;
@@ -687,7 +687,7 @@ export const ThermalCanvas: React.FC<ThermalCanvasProps> = ({
           const history = historyMapRef.current.get(trackId);
           if (!history || history.length < 2) return;
 
-          const detClass = (det.class || '').toLowerCase();
+          const detClass = (det.class || (det as any).class_name || '').toLowerCase();
           let rGba = '85, 217, 245';
           if (det.threat) rGba = '242, 119, 134';
           else if (detClass === 'vehicle') rGba = '56, 189, 248';
@@ -734,7 +734,7 @@ export const ThermalCanvas: React.FC<ThermalCanvasProps> = ({
           const cx = bx + bw / 2;
           const cy = by + bh / 2;
 
-          const detClass = (det.class || '').toLowerCase();
+          const detClass = (det.class || (det as any).class_name || '').toLowerCase();
           let rGba = '85, 217, 245';
           let hexColor = '#55D9F5';
           if (det.threat) {
@@ -907,7 +907,6 @@ export const ThermalCanvas: React.FC<ThermalCanvasProps> = ({
         preload="auto"
         playsInline
         muted
-        loop
         crossOrigin="anonymous"
         className={`absolute inset-0 w-full h-full object-contain z-0 transition-opacity duration-300 ${
           hasActiveVideo ? 'opacity-100 pointer-events-none' : 'opacity-0 pointer-events-none'

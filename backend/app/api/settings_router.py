@@ -55,7 +55,7 @@ def reset_settings(session: Session = Depends(get_session)):
         db_settings = SettingsModel(id=1)
 
     db_settings.speed_threshold_kmh = 80.0
-    db_settings.confidence_threshold = 0.50
+    db_settings.confidence_threshold = 0.40
     db_settings.tracking_iou_threshold = 0.45
     db_settings.thermal_camera_enabled = True
     db_settings.alert_sound_enabled = True

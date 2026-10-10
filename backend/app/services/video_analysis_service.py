@@ -2,7 +2,7 @@ import os
 import asyncio
 import json
 import logging
-from typing import List, Set, Optional, Dict, Any
+from typing import List, Set, Optional, Dict, Any, cast
 from datetime import datetime, timezone
 import cv2
 from fastapi import WebSocket
@@ -11,7 +11,7 @@ from backend.app.schemas.domain import VideoStatusType, AnalysisModeType, ZoneRe
 from backend.app.core.config import settings
 from backend.app.core.database import engine
 from backend.app.models.db_models import VideoRecordModel, SettingsModel, ZoneModel, SessionSummaryModel
-from backend.app.schemas.canonical import ThermalDetectionObject
+from backend.app.schemas.canonical import ThermalDetectionObject, ObjectClass
 from ai.detection.mock_detection import MockDetectionService
 from ai.tracking.mock_tracking import MockTrackingService
 from ai.threat.threat_engine import ThreatEngine
@@ -50,6 +50,7 @@ class VideoAnalysisManager:
         self.track_start_times: Dict[int, float] = {}
         self.track_confidences: Dict[int, List[float]] = {}
         self.track_detection_counts: Dict[int, int] = {}
+        self.track_class_votes: Dict[int, Dict[str, int]] = {}
 
         # In-memory session threat records and track directory for the active video
         self.session_threats: Dict[int, Dict[str, Any]] = {}
@@ -284,6 +285,7 @@ class VideoAnalysisManager:
         self.track_start_times.clear()
         self.track_confidences.clear()
         self.track_detection_counts.clear()
+        self.track_class_votes.clear()
         self.class_detection_counts = {
             "Person": 0, "Vehicle": 0, "Animal": 0, "Drone": 0, "Person_With_Bag": 0
         }
@@ -311,6 +313,8 @@ class VideoAnalysisManager:
                 with Session(engine) as session:
                     db_settings = session.get(SettingsModel, 1)
                     speed_limit = db_settings.speed_threshold_kmh if db_settings else 80.0
+                    conf_thresh = db_settings.confidence_threshold if db_settings else 0.40
+                    detector.conf_threshold = conf_thresh
 
                     db_zones = session.exec(select(ZoneModel)).all()
                     active_zones = [
@@ -342,6 +346,7 @@ class VideoAnalysisManager:
                                 self.track_start_times[tid] = loop_start
                                 self.track_confidences[tid] = []
                                 self.track_detection_counts[tid] = 0
+                                self.track_class_votes[tid] = {}
                                 direction = "STATIONARY"
                             else:
                                 prev = self.track_positions[tid][-1]
@@ -374,6 +379,9 @@ class VideoAnalysisManager:
 
                             self.track_confidences[tid].append(float(obj.confidence))
                             self.track_detection_counts[tid] += 1
+                            self.track_class_votes[tid][obj.class_name] = self.track_class_votes[tid].get(obj.class_name, 0) + 1
+                            dominant_class = max(self.track_class_votes[tid].items(), key=lambda x: x[1])[0]
+                            obj.class_name = cast(ObjectClass, dominant_class)
 
                             obj.direction = direction
                             first_t = self.track_start_times.get(tid, loop_start)
@@ -413,10 +421,13 @@ class VideoAnalysisManager:
                             first_seen_time = pos_list[0].get("timestamp", timestamp) if pos_list else timestamp
                             last_seen_time = pos_list[-1].get("timestamp", timestamp) if pos_list else timestamp
 
+                            class_votes = self.track_class_votes.get(tid, {})
+                            canonical_class = max(class_votes.items(), key=lambda x: x[1])[0] if class_votes else obj.class_name
+
                             track_info = {
                                 "track_id": tid,
-                                "class": obj.class_name,
-                                "class_name": obj.class_name,
+                                "class": canonical_class,
+                                "class_name": canonical_class,
                                 "class_id": getattr(obj, "class_id", None),
                                 "confidence": round(float(obj.confidence), 4),
                                 "average_confidence": avg_conf,

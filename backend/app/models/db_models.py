@@ -27,7 +27,7 @@ class SettingsModel(SQLModel, table=True):
 
     id: int = Field(default=1, primary_key=True)
     speed_threshold_kmh: float = Field(default=80.0)
-    confidence_threshold: float = Field(default=0.5)
+    confidence_threshold: float = Field(default=0.40)
     tracking_iou_threshold: float = Field(default=0.3)
     thermal_camera_enabled: bool = Field(default=True)
     alert_sound_enabled: bool = Field(default=True)

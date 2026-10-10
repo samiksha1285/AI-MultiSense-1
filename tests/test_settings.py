@@ -30,6 +30,6 @@ def test_get_and_update_settings():
         assert res_reset.status_code == 200
         reset_data = res_reset.json()
         assert reset_data["speed_threshold_kmh"] == 80.0
-        assert reset_data["confidence_threshold"] == 0.50
+        assert reset_data["confidence_threshold"] == 0.40
         assert reset_data["tracking_iou_threshold"] == 0.45
         assert reset_data["alert_sound_enabled"] is True

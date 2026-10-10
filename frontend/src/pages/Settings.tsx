@@ -44,7 +44,7 @@ interface SettingsProps {
 
 const DEFAULT_SETTINGS: SystemSettings = {
   speed_threshold_kmh: 80.0,
-  confidence_threshold: 0.50,
+  confidence_threshold: 0.40,
   tracking_iou_threshold: 0.45,
   thermal_camera_enabled: true,
   alert_sound_enabled: true,

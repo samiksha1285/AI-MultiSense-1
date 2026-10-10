@@ -17,7 +17,7 @@ class Settings(BaseSettings):
         "https://ai-multisense.vercel.app",
     ]
     DEFAULT_SPEED_THRESHOLD_KMH: float = 80.0
-    DEFAULT_CONFIDENCE_THRESHOLD: float = 0.5
+    DEFAULT_CONFIDENCE_THRESHOLD: float = 0.40
     DEFAULT_TRACKING_IOU_THRESHOLD: float = 0.3
 
     @classmethod

@@ -58,7 +58,7 @@ def verify_video(video_path: str):
         # Coral / Red / Amber threat mask (H: 0-15 or 165-180, S: 70-255, V: 70-255)
         red_mask1 = cv2.inRange(hsv, (0, 70, 70), (15, 255, 255))
         red_mask2 = cv2.inRange(hsv, (165, 70, 70), (180, 255, 255))
-        overlay_mask = cyan_mask | red_mask1 | red_mask2
+        overlay_mask = cv2.bitwise_or(cv2.bitwise_or(cyan_mask, red_mask1), red_mask2)
 
         colored_pixels = np.count_nonzero(overlay_mask)
         if colored_pixels > 50:

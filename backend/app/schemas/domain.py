@@ -21,7 +21,7 @@ class ZoneResponse(ZoneBase):
 # Settings Schemas
 class SystemSettings(BaseModel):
     speed_threshold_kmh: float = 80.0
-    confidence_threshold: float = 0.5
+    confidence_threshold: float = 0.40
     tracking_iou_threshold: float = 0.3
     thermal_camera_enabled: bool = True
     alert_sound_enabled: bool = True
