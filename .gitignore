@@ -1,63 +1,95 @@
+
+# ==============================
 # Environment variables
+# ==============================
+# Environment files
+.env
+.env.*
+.env_*
+!.env.example
+!.env_*.example
+
+# ==============================
+# Python virtual environments
+# ==============================
+venv/
+.venv/
+env/
+
+# ==============================
+# Python cache files
+# ==============================
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.pyo
+
+# ==============================
+# IDE settings
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# Node.js dependencies
+# ==============================
+node_modules/
+
+# ==============================
+# Build and distribution files
+# ==============================
+build/
+dist/
+*.egg-info/
+
+# ==============================
+# Logs and temporary files
+# ==============================
+*.log
+.DS_Store
+Thumbs.db
+
+# ==============================
+# Temporary uploads
+# ==============================
+uploads/
+temp/
+tmp/
+.env_*
+!.env_*.example
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment secrets
 .env
 .env.*
 !.env.example
 
-# Python virtual environment & cache
-venv/
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
+# Node dependencies
+node_modules/
 
-# IDE
+# IDE files
 .vscode/
 .idea/
 
-# Model files (allow the production model)
-*.pt
-*.pth
-*.onnx
-!models/thermal/best.pt
-
-# Large media & video files (allow official test fixture)
-*.mp4
-*.avi
-*.mov
-*.mkv
-*.zip
-!data/combined_thermal_test.mp4
-
-# Windows compiled binaries
-*.dll
-
-# Database & runtime state
-data/surveillance.db
-data/surveillance.db-shm
-data/surveillance.db-wal
-
-# Dynamic surveillance data directories
-data/uploads/*
-!data/uploads/.gitkeep
-data/snapshots/*
-!data/snapshots/.gitkeep
-
-# Node & Frontend build outputs
-node_modules/
-dist/
-frontend/dist/
-
-# Test output artifacts
-tests/*.webm
-tests/*.png
-tests/downloads_snapshot/
-
-# Runtime training / experiment logs
-runs/
-outputs/
-results/
-logs/
-
-# OS artifacts
+# System files
 .DS_Store
 Thumbs.db
+# Test output files
+test_avc1.mp4
+test_h264.mp4
+
+# Generated test results
+tests/output_clean_landscape.webm
+tests/output_clean_portrait.webm
+tests/output_snapshot_landscape.png
+tests/output_snapshot_portrait.png
+
+# Scratch files
+scratch/
